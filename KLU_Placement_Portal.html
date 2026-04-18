@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KLU Placement Portal – KLEF</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --maroon: #A12D33;
+      --maroon-dark: #7a1f24;
+      --maroon-light: #c9454d;
+      --sky: #6DBFEC;
+      --sky-light: #a8d9f5;
+      --sky-dark: #3aa5dc;
+      --black: #0d0d0d;
+      --white: #ffffff;
+      --cream: #fdf8f5;
+      --gray: #6b6b6b;
+      --light-gray: #f0eded;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--maroon);
+      box-shadow: 0 2px 24px rgba(161,45,51,0.10);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+    }
+    .nav-logo-badge {
+      width: 42px; height: 42px;
+      background: var(--maroon);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 900;
+      color: white; letter-spacing: -1px;
+    }
+    .nav-logo-text { line-height: 1.2; }
+    .nav-logo-text span:first-child {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px; font-weight: 700;
+      color: var(--maroon);
+    }
+    .nav-logo-text span:last-child {
+      display: block;
+      font-size: 11px; font-weight: 400;
+      color: var(--gray); letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; font-size: 14px; font-weight: 500;
+      color: var(--black); letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--maroon); }
+    .nav-cta {
+      background: var(--maroon); color: white;
+      border: none; padding: 10px 24px;
+      border-radius: 6px; font-size: 14px; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--maroon-dark); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 68px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(109,191,236,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(161,45,51,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* diagonal accent */
+    .hero-accent {
+      position: absolute;
+      top: 68px; right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(160deg, #f7f0ee 0%, #fffbfb 100%);
+      clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-left {
+      position: relative; z-index: 1;
+      padding: 72px 48px 80px 72px;
+      display: flex; flex-direction: column;
+      justify-content: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(161,45,51,0.08);
+      border: 1px solid rgba(161,45,51,0.2);
+      color: var(--maroon);
+      padding: 6px 14px; border-radius: 100px;
+      font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 28px;
+      width: fit-content;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--maroon);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 900;
+      line-height: 1.06;
+      color: var(--black);
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--maroon);
+      position: relative;
+    }
+    .hero-title em::after {
+      content: '';
+      position: absolute; left: 0; bottom: -2px;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--maroon), var(--sky));
+      border-radius: 2px;
+    }
+
+    .hero-sub {
+      font-size: 17px; font-weight: 400; line-height: 1.7;
+      color: var(--gray); max-width: 480px; margin-bottom: 44px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--maroon); color: white;
+      padding: 14px 32px; border: none; border-radius: 8px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(161,45,51,0.30);
+    }
+    .btn-primary:hover { background: var(--maroon-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(161,45,51,0.38); }
+    .btn-secondary {
+      background: transparent; color: var(--black);
+      padding: 14px 32px; border: 2px solid rgba(0,0,0,0.15); border-radius: 8px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--maroon); color: var(--maroon); transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 64px 80px 32px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%; max-width: 400px;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; transform: translateY(20px); }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; transform: translateY(20px); }
+    .stat-card:hover { transform: translateY(-4px) !important; box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+    .stat-card.accent { background: var(--maroon); color: white; }
+    .stat-card.sky { background: var(--sky); color: white; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px; font-weight: 900;
+      line-height: 1; margin-bottom: 6px;
+      color: var(--maroon);
+    }
+    .stat-card.accent .stat-num,
+    .stat-card.sky .stat-num { color: white; }
+    .stat-label { font-size: 13px; font-weight: 500; color: var(--gray); }
+    .stat-card.accent .stat-label,
+    .stat-card.sky .stat-label { color: rgba(255,255,255,0.8); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      background: var(--maroon);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 60px;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      font-size: 13px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.85);
+      display: flex; align-items: center; gap: 20px;
+    }
+    .marquee-item::after { content: '◆'; color: var(--sky); font-size: 8px; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── ROLES SECTION ── */
+    .roles-section {
+      padding: 100px 72px;
+      background: white;
+    }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--maroon);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 48px); font-weight: 900;
+      line-height: 1.15; color: var(--black);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 16px; color: var(--gray); max-width: 520px;
+      line-height: 1.7; margin-bottom: 60px;
+    }
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .role-card {
+      border-radius: 20px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .role-card:hover { transform: translateY(-6px); }
+    .role-card.student { background: var(--cream); }
+    .role-card.recruiter { background: var(--maroon); color: white; }
+    .role-card.officer { background: var(--black); color: white; }
+    .role-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+    .role-card.student::after { background: var(--maroon); }
+    .role-card.recruiter::after { background: white; }
+    .role-card.officer::after { background: var(--sky); }
+
+    .role-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 24px;
+    }
+    .role-card.student .role-icon { background: rgba(161,45,51,0.1); }
+    .role-card.recruiter .role-icon { background: rgba(255,255,255,0.15); }
+    .role-card.officer .role-icon { background: rgba(109,191,236,0.2); }
+
+    .role-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; font-weight: 700; margin-bottom: 12px;
+    }
+    .role-desc { font-size: 14px; line-height: 1.7; opacity: 0.75; margin-bottom: 28px; }
+    .role-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+    .role-features li { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+    .role-features li::before {
+      content: '→'; font-size: 13px;
+    }
+    .role-card.student .role-features li::before { color: var(--maroon); }
+    .role-card.recruiter .role-features li::before { color: var(--sky-light); }
+    .role-card.officer .role-features li::before { color: var(--sky); }
+
+    .role-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      border: none; font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s; text-decoration: none;
+    }
+    .role-card.student .role-btn { background: var(--maroon); color: white; }
+    .role-card.recruiter .role-btn { background: white; color: var(--maroon); }
+    .role-card.officer .role-btn { background: var(--sky); color: var(--black); }
+    .role-btn:hover { opacity: 0.88; transform: translateX(4px); }
+
+    /* ── HOW IT WORKS ── */
+    .how-section {
+      padding: 100px 72px;
+      background: var(--cream);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 60px;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 32px; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--maroon), var(--sky));
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      padding: 0 20px;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 900;
+      margin: 0 auto 20px;
+      border: 3px solid transparent;
+    }
+    .step:nth-child(1) .step-num { background: var(--maroon); color: white; }
+    .step:nth-child(2) .step-num { background: white; color: var(--maroon); border-color: var(--maroon); }
+    .step:nth-child(3) .step-num { background: white; color: var(--maroon); border-color: var(--maroon); }
+    .step:nth-child(4) .step-num { background: var(--sky); color: white; }
+    .step-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+    .step-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+    /* ── COMPANIES ── */
+    .companies-section {
+      padding: 80px 72px;
+      background: white;
+      text-align: center;
+    }
+    .company-logos {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; align-items: center;
+      gap: 12px; margin-top: 48px;
+    }
+    .company-chip {
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 12px 24px; border-radius: 100px;
+      font-size: 14px; font-weight: 600; color: var(--black);
+      transition: all 0.2s;
+    }
+    .company-chip:hover { background: var(--maroon); color: white; border-color: var(--maroon); transform: scale(1.05); }
+
+    /* ── LOGIN MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(13,13,13,0.7);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      background: white; border-radius: 24px;
+      width: 100%; max-width: 440px;
+      padding: 48px 40px;
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--light-gray); border: none;
+      font-size: 18px; cursor: pointer; color: var(--gray);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: var(--maroon); color: white; }
+
+    .modal-logo {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 32px;
+    }
+    .modal-logo-badge {
+      width: 40px; height: 40px; background: var(--maroon); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 900;
+      color: white;
+    }
+    .modal-logo-text { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--maroon); }
+
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 900; margin-bottom: 8px;
+    }
+    .modal p { font-size: 14px; color: var(--gray); margin-bottom: 32px; }
+
+    .role-tabs {
+      display: flex; gap: 8px; margin-bottom: 28px;
+    }
+    .role-tab {
+      flex: 1; padding: 10px 8px; border-radius: 8px;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      background: transparent; color: var(--gray);
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.18s; text-align: center;
+    }
+    .role-tab.active { border-color: var(--maroon); color: var(--maroon); background: rgba(161,45,51,0.06); }
+
+    .form-group { margin-bottom: 18px; }
+    .form-label { font-size: 12px; font-weight: 600; color: var(--black); margin-bottom: 8px; display: block; letter-spacing: 0.3px; }
+    .form-input {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid rgba(0,0,0,0.12); border-radius: 10px;
+      font-size: 14px; font-family: 'DM Sans', sans-serif;
+      color: var(--black); background: white;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--maroon); }
+
+    .form-submit {
+      width: 100%; padding: 14px;
+      background: var(--maroon); color: white;
+      border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer; margin-top: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(161,45,51,0.28);
+    }
+    .form-submit:hover { background: var(--maroon-dark); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); color: rgba(255,255,255,0.7);
+      padding: 60px 72px 32px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 900;
+      color: white; margin-bottom: 12px;
+    }
+    .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: white; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--sky); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: 12px; }
+    .footer-badge {
+      background: var(--maroon); color: white;
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── RESPONSIVE BASIC ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-accent { display: none; }
+      .hero-right { display: none; }
+      .hero-left { padding: 48px 32px 60px; }
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .roles-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .steps-grid::before { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .roles-section, .how-section, .companies-section { padding: 60px 32px; }
+      footer { padding: 48px 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-badge">KL</div>
+    <div class="nav-logo-text">
+      <span>KL University</span>
+      <span>Placement Portal</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#roles">Login</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#companies">Recruiters</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Get Started →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Official Placement Portal</div>
+    <h1 class="hero-title">
+      Where KLU<br/>
+      Talent Meets<br/>
+      <em>Opportunity</em>
+    </h1>
+    <p class="hero-sub">
+      The centralized platform connecting KLEF students with top companies and empowering the placement cell with real-time insights and tools.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="openModal()">Student Login</button>
+      <button class="btn-secondary" onclick="openModal()">Recruiter Portal →</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">4200+</div>
+        <div class="stat-label">Students Placed</div>
+      </div>
+      <div class="stat-card sky">
+        <div class="stat-num">180+</div>
+        <div class="stat-label">Companies Visited</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-num">₹43L</div>
+        <div class="stat-label">Highest Package</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">92%</div>
+        <div class="stat-label">Placement Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Microsoft</span>
+    <span class="marquee-item">Google</span>
+    <span class="marquee-item">Amazon</span>
+    <span class="marquee-item">Deloitte</span>
+    <span class="marquee-item">Infosys</span>
+    <span class="marquee-item">TCS</span>
+    <span class="marquee-item">Wipro</span>
+    <span class="marquee-item">Accenture</span>
+    <span class="marquee-item">HCL</span>
+    <span class="marquee-item">Cognizant</span>
+    <span class="marquee-item">Capgemini</span>
+    <span class="marquee-item">IBM</span>
+    <!-- duplicate for infinite scroll -->
+    <span class="marquee-item">Microsoft</span>
+    <span class="marquee-item">Google</span>
+    <span class="marquee-item">Amazon</span>
+    <span class="marquee-item">Deloitte</span>
+    <span class="marquee-item">Infosys</span>
+    <span class="marquee-item">TCS</span>
+    <span class="marquee-item">Wipro</span>
+    <span class="marquee-item">Accenture</span>
+    <span class="marquee-item">HCL</span>
+    <span class="marquee-item">Cognizant</span>
+    <span class="marquee-item">Capgemini</span>
+    <span class="marquee-item">IBM</span>
+  </div>
+</div>
+
+<!-- ROLES -->
+<section class="roles-section" id="roles">
+  <div class="section-label">Access Portal</div>
+  <h2 class="section-title">Choose Your Role</h2>
+  <p class="section-sub">Three dedicated dashboards, each built for a specific stakeholder in the placement journey.</p>
+  <div class="roles-grid">
+    <!-- Student -->
+    <div class="role-card student">
+      <div class="role-icon">🎓</div>
+      <div class="role-title">Student</div>
+      <p class="role-desc">Build your profile, discover job openings, and track every application in one place.</p>
+      <ul class="role-features">
+        <li>Create & manage your placement profile</li>
+        <li>Browse & apply to job openings</li>
+        <li>View interview schedules</li>
+        <li>Track application status live</li>
+      </ul>
+      <button class="role-btn" onclick="openModal('Student')">Login as Student →</button>
+    </div>
+    <!-- Recruiter -->
+    <div class="role-card recruiter">
+      <div class="role-icon">🏢</div>
+      <div class="role-title">Recruiter</div>
+      <p class="role-desc">Post openings, filter top talent, and coordinate drives — all in one recruiter dashboard.</p>
+      <ul class="role-features">
+        <li>Post job openings & requirements</li>
+        <li>Browse filtered student profiles</li>
+        <li>Schedule interviews & drives</li>
+        <li>Share offer letters digitally</li>
+      </ul>
+      <button class="role-btn" onclick="openModal('Recruiter')">Recruiter Login →</button>
+    </div>
+    <!-- Placement Officer -->
+    <div class="role-card officer">
+      <div class="role-icon">📋</div>
+      <div class="role-title">Placement Officer</div>
+      <p class="role-desc">Oversee all placement activity, manage student eligibility, and generate analytics reports.</p>
+      <ul class="role-features">
+        <li>Manage company registrations</li>
+        <li>Control student eligibility criteria</li>
+        <li>Monitor real-time placement stats</li>
+        <li>Generate & export reports</li>
+      </ul>
+      <button class="role-btn" onclick="openModal('Officer')">Officer Login →</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-label">Process</div>
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-sub">From registration to offer letter — a streamlined end-to-end placement journey.</p>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Register & Profile</div>
+      <p class="step-desc">Students create a verified academic profile with CGPA, skills, and resume.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Company Drive</div>
+      <p class="step-desc">Placement cell onboards companies and announces upcoming drives.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Apply & Interview</div>
+      <p class="step-desc">Eligible students apply, receive interview schedules, and attend rounds.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Offer & Result</div>
+      <p class="step-desc">Selected students receive digital offer letters and placement is confirmed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section class="companies-section" id="companies">
+  <div class="section-label">Recruiters</div>
+  <h2 class="section-title">Top Recruiting Companies</h2>
+  <p class="section-sub" style="margin: 0 auto 0; max-width: 480px;">KLU's placement cell works with India's leading tech, consulting, and finance firms.</p>
+  <div class="company-logos">
+    <div class="company-chip">Microsoft</div>
+    <div class="company-chip">Google</div>
+    <div class="company-chip">Amazon</div>
+    <div class="company-chip">Deloitte</div>
+    <div class="company-chip">Infosys</div>
+    <div class="company-chip">TCS</div>
+    <div class="company-chip">Wipro</div>
+    <div class="company-chip">Accenture</div>
+    <div class="company-chip">HCL Technologies</div>
+    <div class="company-chip">Cognizant</div>
+    <div class="company-chip">Capgemini</div>
+    <div class="company-chip">IBM</div>
+    <div class="company-chip">Publicis Sapient</div>
+    <div class="company-chip">Motorola Solutions</div>
+    <div class="company-chip">Celebal Technologies</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>KLU Placement Portal</h3>
+      <p>The official digital placement management system for Koneru Lakshmaiah Education Foundation (KLEF) Deemed to be University.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Students</h4>
+      <ul>
+        <li><a href="#">Register</a></li>
+        <li><a href="#">My Profile</a></li>
+        <li><a href="#">Job Openings</a></li>
+        <li><a href="#">My Applications</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Recruiters</h4>
+      <ul>
+        <li><a href="#">Register Company</a></li>
+        <li><a href="#">Post a Drive</a></li>
+        <li><a href="#">Browse Candidates</a></li>
+        <li><a href="#">Contact Cell</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Placement Cell</h4>
+      <ul>
+        <li><a href="#">placements@kluniversity.in</a></li>
+        <li><a href="#">Vaddeswaram, AP</a></li>
+        <li><a href="#">+91-866-2598333</a></li>
+        <li><a href="#">kluniversity.in</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 KLEF Deemed to be University. All rights reserved.</p>
+    <div class="footer-badge">KLEF Placement Cell</div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">
+      <div class="modal-logo-badge">KL</div>
+      <span class="modal-logo-text">KLU Placement Portal</span>
+    </div>
+    <h2>Welcome Back</h2>
+    <p>Sign in to access your placement dashboard.</p>
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="setTab(this, 'Student')">🎓 Student</button>
+      <button class="role-tab" onclick="setTab(this, 'Recruiter')">🏢 Recruiter</button>
+      <button class="role-tab" onclick="setTab(this, 'Officer')">📋 Officer</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label" id="loginLabel">Student ID / Email</label>
+      <input class="form-input" type="text" placeholder="e.g. 2100030001@kluniversity.in"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" placeholder="Enter your password"/>
+    </div>
+    <button class="form-submit" id="loginBtn">Sign In as Student →</button>
+  </div>
+</div>
+
+<script>
+  function openModal(role) {
+    document.getElementById('modalOverlay').classList.add('open');
+    if (role) setTabByName(role);
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  function setTab(el, role) {
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const labels = { Student: 'Student ID / Email', Recruiter: 'Company Email', Officer: 'Officer ID' };
+    const placeholders = { Student: 'e.g. 2100030001@kluniversity.in', Recruiter: 'company@domain.com', Officer: 'placement.officer@kluniversity.in' };
+    document.getElementById('loginLabel').textContent = labels[role];
+    document.querySelector('.form-input[type="text"]').placeholder = placeholders[role];
+    document.getElementById('loginBtn').textContent = `Sign In as ${role} →`;
+  }
+  function setTabByName(role) {
+    const tabs = document.querySelectorAll('.role-tab');
+    const map = { Student: 0, Recruiter: 1, Officer: 2 };
+    if (map[role] !== undefined) setTab(tabs[map[role]], role);
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
